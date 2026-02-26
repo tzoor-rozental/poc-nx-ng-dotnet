@@ -1,0 +1,37 @@
+services:
+  inventory:
+    build:
+      context: .
+      dockerfile: apps/inventory/Dockerfile
+    # No ports: intentionally internal-only — only catalog can reach it via gRPC
+    networks:
+      - backend
+
+  catalog:
+    build:
+      context: .
+      dockerfile: apps/catalog/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      Inventory__Address: http://inventory:5001
+    depends_on:
+      - inventory
+    networks:
+      - backend
+      - frontend
+
+  shop:
+    build:
+      context: .
+      dockerfile: apps/shop/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - catalog
+    networks:
+      - frontend
+
+networks:
+  backend:
+  frontend:

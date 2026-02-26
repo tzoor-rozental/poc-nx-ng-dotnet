@@ -1,0 +1,9 @@
+{
+  "name": "catalog",
+  "tags": ["type:service", "scope:catalog"],
+  "targets": {
+    "run": {
+      "dependsOn": ["inventory:run"]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "name": "inventory",
+  "tags": ["type:service", "scope:inventory"]
+}
